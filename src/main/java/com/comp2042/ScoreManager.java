@@ -8,6 +8,10 @@ import java.io.*;
 public class ScoreManager {
     private static final String FILE_NAME = "highscore.txt";
 
+    /**
+     * Reads the saved high score from disk.
+     * Returns 0 if the file does not exist or cannot be read.
+     */
     public static int getHighScore() {
         File file = new File(FILE_NAME);
         if (!file.exists()) {
@@ -25,6 +29,9 @@ public class ScoreManager {
         return 0;
     }
 
+    /**
+     * Saves the score to disk only if it is higher than the current high score.
+     */
     public static void saveHighScore(int score) {
         int currentHighScore = getHighScore();
         if (score > currentHighScore) {

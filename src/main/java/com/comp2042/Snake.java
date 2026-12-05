@@ -7,6 +7,10 @@ import javafx.scene.paint.Color;
 import java.awt.*;
 import java.util.ArrayList;
 
+/**
+ * Represents the snake: its head and body positions, movement, border handling and
+ * collision detection.
+ */
 public class Snake {
     private Color headColor = Color.web("2eb872");
     private Color bodyColor = Color.web("a3de83");
@@ -28,6 +32,11 @@ public class Snake {
     private ImageView imageTail = new ImageView(imgInputTail);
     private int snakeDir = 270;
 
+    /**
+     * Creates a snake in the middle of a board of the given size.
+     *
+     * @param noBorder true if the snake wraps around the edges instead of dying
+     */
     public Snake(int x, int y, boolean noBorder, Obstacle obstacle) {
         this.obstacle = obstacle;
         this.noBorder = noBorder;
@@ -37,6 +46,10 @@ public class Snake {
         this.gy = y;
     }
 
+    /**
+     * Moves the snake one cell in the given direction ('U', 'D', 'L', 'R'),
+     * handling border wrap-around, obstacle collisions and self-collision.
+     */
     public void move(char dir) {
         body.add(new Point(head));
         switch (dir) {
@@ -90,6 +103,9 @@ public class Snake {
         }
     }
 
+    /**
+     * Returns the drawing direction for a body segment, used to pick the correct sprite.
+     */
     public int getBodyDir(int bodyCount) {
         if (bodyCount == 0) {
             return 0;
@@ -100,6 +116,10 @@ public class Snake {
         }
     }
 
+    /**
+     * Checks whether the head is on the coin. Removes the tail segment if not,
+     * so the snake only grows when it eats.
+     */
     public boolean ateCoin(Coin coin) {
         if (!head.equals(coin.getPos())) {
             body.remove(0);
@@ -107,54 +127,93 @@ public class Snake {
         return head.equals(coin.getPos());
     }
 
+    /**
+     * Returns true if the head is outside the board.
+     */
     private boolean borderControl() {
         return head.getX() < 0 || head.getY() < 0 || head.getX() >= gx || head.getY() >= gy;
     }
 
+    /**
+     * Returns true if the head overlaps any part of the body.
+     */
     public boolean hitSelf() {
         return body.contains(head);
     }
 
+    /**
+     * Returns a copy of the body positions.
+     */
     public ArrayList<Point> getBody() {
         return new ArrayList<>(body);
     }
 
+    /**
+     * Returns a copy of the head position.
+     */
     public Point getHead() {
         return new Point(head);
     }
 
+    /**
+     * Returns the colour used to draw the head.
+     */
     public Color getHeadColor() {
         return headColor;
     }
 
+    /**
+     * Returns the colour used to draw the body.
+     */
     public Color getBodyColor() {
         return bodyColor;
     }
 
+    /**
+     * Returns true if the snake is dead.
+     */
     public boolean getDead() {
         return dead;
     }
 
+    /**
+     * Enables or disables border wrapping, used by the blue coin power-up.
+     */
     public void ignoreBorders(boolean ign) {
         ignoreBorders = ign;
     }
 
+    /**
+     * Returns the sprite used for the head.
+     */
     public ImageView getImageViewHead() {
         return imageHead;
     }
 
+    /**
+     * Returns the sprite used for the body.
+     */
     public ImageView getImageViewBody() {
         return imageBody;
     }
 
+    /**
+     * Returns the sprite used for a turning body segment.
+     */
     public ImageView getImageViewTurn() {
         return imageTurn;
     }
 
+    /**
+     * Returns the current drawing direction of the snake.
+     */
     public int getSnakeDir() {
         return snakeDir;
     }
 
+    /**
+     * Returns the sprite used for the tail.
+     */
     public ImageView getImageViewTail() {
         return imageTail;
     }

@@ -9,6 +9,9 @@ public class CoinFactory {
 
     private static final Random random = new Random();
 
+    /**
+     * Creates a coin for the current game state, choosing a random type when power-ups are on.
+     */
     public static Coin createCoin(Game game, Snake snek, Obstacle obstacle) {
         int width = game.getWidth();
         int height = game.getHeight();
@@ -36,4 +39,4 @@ public class CoinFactory {
                 return new Coin(width, height, snek, obstacle);
         }
     }
-}
+}

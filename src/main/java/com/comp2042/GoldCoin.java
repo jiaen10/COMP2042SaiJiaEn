@@ -2,17 +2,29 @@ package com.comp2042;
 
 import javafx.scene.image.Image;
 
+/**
+ * Gold coin worth 15 points. Highest-value single coin.
+ */
 public class GoldCoin extends Coin {
     private Image image = new Image("resources/views/res/goldcoin.png");
 
+    /**
+     * Creates a gold coin at a random free position on the board.
+     */
     public GoldCoin(int x, int y, Snake snek, Obstacle obstacle) {
         super(x, y, snek, obstacle);
     }
 
+    /**
+     * Returns the gold coin sprite.
+     */
     public Image getImage() {
         return image;
     }
 
+    /**
+     * Returns the score awarded when the snake collects this coin, 15.
+     */
     public int getPoints() {
         int points = 15;
         return points;
