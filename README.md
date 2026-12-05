@@ -4,12 +4,12 @@
 https://github.com/jiaen10/COMP2042SaiJiaEn
 
 ## Compilation Instructions
-- **Java Version**: JDK 25
+- **Java Version**: JDK 21 (specified as `maven.compiler.release` in `pom.xml`)
 - **IDE Used**: IntelliJ IDEA
-- **Dependencies**: JavaFX (managed via Maven)
-- To compile and run the project, open the terminal in the project root directory and run:
-  ```bash
-  ./mvnw clean javafx:run
+- **JavaFX Version**: 25.0.1 (managed via Maven)
+- **JUnit Version**: JUnit 5 (Jupiter), test scope only
 
-## Unit Testing Evidence
-![JUnit Tests Passing](src/main/resources/images/testpassed.png)
+To build and run:
+
+```bash
+./mvnw clean javafx:run
