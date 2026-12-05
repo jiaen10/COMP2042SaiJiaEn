@@ -26,6 +26,10 @@ public class GameController {
     private KeyCode lastKey = KeyCode.LEFT;
     private boolean keyPressed = false;
 
+    /**
+     * Wires the controller to the snake, coin, game state, view, obstacle and stage,
+     * and configures the animation rate for the chosen difficulty.
+     */
     public GameController(Snake snek, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage) {
         this.snek = snek;
         this.coin = coin;
@@ -81,6 +85,10 @@ public class GameController {
         }
     }));
 
+    /**
+     * Handles all keyboard input: arrow keys for turning, P to pause, Tab to restart,
+     * +/- to rescale, and Esc to return to the main menu.
+     */
     public void handle(KeyEvent event) {
         if (event.getCode().isArrowKey()) {
             if (animation.getStatus() == Animation.Status.PAUSED) {
@@ -128,6 +136,9 @@ public class GameController {
         }
     }
 
+    /**
+     * Returns true if the new key is a valid turn, rejecting 180-degree reverses.
+     */
     private boolean valKey(KeyCode newKey) {
         if (!newKey.isArrowKey()) {
             return false;
@@ -148,6 +159,10 @@ public class GameController {
         }
     }
 
+    /**
+     * Restarts the game: saves the high score, rebuilds the snake and coin,
+     * and resets the score, obstacles and animation.
+     */
     private void reset() {
         ScoreManager.saveHighScore(game.getScorePoints());
 
@@ -172,6 +187,10 @@ public class GameController {
         gameView.drawGrid(coin, snek, obstacle, gameView.gc, false, 0);
     }
 
+    /**
+     * Applies the effect of the coin just eaten (speed, wrap-around or new obstacles)
+     * and adds its points to the score.
+     */
     private void powerCoin() {
         animation.setRate(game.getSpeed());
         snek.ignoreBorders(false);
@@ -187,4 +206,4 @@ public class GameController {
         }
         game.addPoints(coin.getPoints());
     }
-}
+}

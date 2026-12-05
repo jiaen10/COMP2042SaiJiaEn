@@ -8,6 +8,9 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Creates and holds the main menu and game stages, and switches between them.
+ */
 public class ViewManager {
 
     private Stage primaryStage = new Stage();
@@ -17,9 +20,15 @@ public class ViewManager {
 
     private Image snakeLogo = new Image("resources/views/res/SnakeLogoWhite.png");
 
+    /**
+     * Creates a view manager. Stages are set up by the other methods.
+     */
     public ViewManager() {
     }
 
+    /**
+     * Loads the main menu FXML and shows it in the primary stage.
+     */
     public void initalizeMainMenu() {
         try {
             FXMLLoader loader = new FXMLLoader();
@@ -38,10 +47,16 @@ public class ViewManager {
         primaryStage.show();
     }
 
+    /**
+     * Returns the main menu stage.
+     */
     public Stage getPrimaryStage() {
         return primaryStage;
     }
 
+    /**
+     * Creates the game stage with the shared title and icon.
+     */
     public void initGameStage() {
         gameStage = new Stage();
         gameStage.setTitle("Snake Game");
@@ -49,6 +64,9 @@ public class ViewManager {
         gameStage.setResizable(false);
     }
 
+    /**
+     * Returns the game stage.
+     */
     public Stage getGameStage() {
         return gameStage;
     }

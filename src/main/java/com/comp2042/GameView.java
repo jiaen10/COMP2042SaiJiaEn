@@ -14,6 +14,10 @@ import javafx.stage.Stage;
 
 import java.awt.*;
 
+/**
+ * Draws the board, snake, coin and obstacles, and manages the on-screen labels
+ * (score, high score, pause, game over and game won).
+ */
 public class GameView {
 
     public Canvas gridCanvas;
@@ -34,10 +38,16 @@ public class GameView {
     private boolean fullsize = false;
     private int[][] turnArray = new int[MainMenuController.getxValue()][MainMenuController.getyValue()];
 
+    /**
+     * Creates a view for the given game state.
+     */
     public GameView(Game game) {
         this.game = game;
     }
 
+    /**
+     * Enlarges the labels when the game is shown full screen.
+     */
     public void setLargeFonts() {
         gameOverLabel.setStyle("-fx-font-size: 50;");
         gameWonLabel.setStyle("-fx-font-size: 50;");
@@ -45,6 +55,9 @@ public class GameView {
         highScoreLabel.setStyle("-fx-font-size: 35;"); // Added high score scaling
     }
 
+    /**
+     * Shrinks the labels back to their normal size.
+     */
     public void setSmallFonts() {
         gameOverLabel.setStyle("-fx-font-size: 15;");
         gameWonLabel.setStyle("-fx-font-size: 15;");
@@ -52,6 +65,9 @@ public class GameView {
         highScoreLabel.setStyle("-fx-font-size: 15;"); // Added high score scaling
     }
 
+    /**
+     * Builds the canvas and all labels for the game scene.
+     */
     public void makeScene(Scene scene, Snake snek, Coin coin) {
         Scene gameScene = scene;
         gridCanvas = new Canvas(gameScene.getWidth(), gameScene.getHeight());
@@ -90,6 +106,9 @@ public class GameView {
         pauseLabel.setStyle("-fx-font-size: 50;");
     }
 
+    /**
+     * Switches the game between windowed and full-screen, scaling the canvas to fit.
+     */
     public void scaleToFullscreen(boolean fullScreen, Stage primaryStage, Obstacle obstacle, Snake snek, Coin coin) {
         primaryStage.setFullScreen(fullScreen);
 
@@ -117,6 +136,9 @@ public class GameView {
         drawGrid(coin, snek, obstacle, gc, false, 0);
     }
 
+    /**
+     * Redraws the whole board: background, coin, snake body, snake head and obstacles.
+     */
     public void drawGrid(Coin coin, Snake snek, Obstacle obstacle, GraphicsContext gc, boolean a, int b) {
         gc.setFill(game.getColor());
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
@@ -137,6 +159,9 @@ public class GameView {
         }
     }
 
+    /**
+     * Draws the board without obstacles, used for the first frame.
+     */
     private void drawGrid(Coin coin, Snake snek, GraphicsContext gc) {
         gc.setFill(game.getColor());
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
@@ -152,6 +177,9 @@ public class GameView {
         drawHead(snek);
     }
 
+    /**
+     * Draws the snake head, rotated to its current direction.
+     */
     private void drawHead(Snake snek) {
         snek.getImageViewHead().setRotate(snek.getSnakeDir());
         SnapshotParameters params = new SnapshotParameters();
@@ -160,6 +188,9 @@ public class GameView {
         gc.drawImage(rotatedImage, (snek.getHead().x * game.getMultiplier()) * fullScale, (snek.getHead().y * game.getMultiplier()) * fullScale, game.getMultiplier() * fullScale * fullScale, game.getMultiplier() * fullScale * fullScale);
     }
 
+    /**
+     * Draws one body segment, choosing the tail, turn or straight sprite as needed.
+     */
     private void drawBody(Snake snek, Point point, int index) {
         Image rotatedImage;
         if (snek.getBody().size() <= 1) {
@@ -201,6 +232,9 @@ public class GameView {
         gc.drawImage(rotatedImage, (point.x * game.getMultiplier()) * fullScale, (point.y * game.getMultiplier()) * fullScale, game.getMultiplier() * fullScale * fullScale, game.getMultiplier() * fullScale * fullScale);
     }
 
+    /**
+     * Records the corner direction when the snake turns, used to draw turn sprites.
+     */
     public void turnDir(Snake snek, KeyCode lastKey, KeyCode currentKey) {
         if ((lastKey == KeyCode.LEFT && currentKey == KeyCode.UP) || (lastKey == KeyCode.DOWN && currentKey == KeyCode.RIGHT)) {
             turnArray[(int) snek.getHead().getX()][(int) snek.getHead().getY()] = 2;
@@ -213,6 +247,9 @@ public class GameView {
         } else turnArray[(int) snek.getHead().getX()][(int) snek.getHead().getY()] = 0;
     }
 
+    /**
+     * Shows or hides the "GAME OVER" label depending on the snake's state.
+     */
     public void gameOver(Snake snek) {
         if (snek.getDead() && !gameOverVis) {
             gameOverVis = true;
@@ -223,6 +260,9 @@ public class GameView {
         }
     }
 
+    /**
+     * Shows or hides the "YOU WON!" label depending on the game state.
+     */
     public void gameWon() {
         if (game.gameWon() && !gameWonVis) {
             gameWonVis = true;
@@ -233,14 +273,23 @@ public class GameView {
         }
     }
 
+    /**
+     * Updates the score label with the current points.
+     */
     public void updateScoreLabel() {
         scoreLabel.setText("Score: " + game.getScorePoints());
     }
 
+    /**
+     * Shows or hides the "PAUSED" label.
+     */
     public void setPauseVisibility(boolean isPaused) {
         pauseLabel.setVisible(isPaused);
     }
 
+    /**
+     * Updates the high score label, showing the current score if it beats the saved high score.
+     */
     public void updateHighScoreLabel() {
         int currentHighScore = ScoreManager.getHighScore();
         if (game.getScorePoints() > currentHighScore) {

@@ -6,6 +6,9 @@ import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
+/**
+ * Controls the main menu screen and launches a new game when the player starts.
+ */
 public class MainMenuController {
 
     private static final int X_VALUE = 20;
@@ -17,6 +20,9 @@ public class MainMenuController {
 
     private ViewManager viewManager = Main.getViewManager();
 
+    /**
+     * Starts a new game: builds the game scene, shows the game stage and hides the menu.
+     */
     public void handleStart() {
         viewManager.initGameStage();
 
@@ -27,6 +33,9 @@ public class MainMenuController {
         gameStage.show();
     }
 
+    /**
+     * Creates the game objects, controller and UI layout for a new game.
+     */
     private void launchSnake(Stage gameStage) {
         Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, DIFFICULTY);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
@@ -67,15 +76,24 @@ public class MainMenuController {
         StackPane.setMargin(gameView.highScoreLabel, new Insets(30, 0, 0, 10));
     }
 
+    /**
+     * Returns the shared view manager.
+     */
     public ViewManager getViewManager() {
         return viewManager;
     }
 
+    /**
+     * Returns the default board width used when starting a game.
+     */
     public static int getxValue() {
         return X_VALUE;
     }
 
+    /**
+     * Returns the default board height used when starting a game.
+     */
     public static int getyValue() {
         return Y_VALUE;
     }
-}
+}
