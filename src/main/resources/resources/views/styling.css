@@ -69,3 +69,14 @@
     -fx-font-weight: bold;
     -fx-effect: dropshadow(three-pass-box, black, 10, 0, 0, 0);
 }
+#scoreLabel, #highScoreLabel {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, black, 5, 0, 0, 0);
+}
+
+#gameOverLabel, #gameWonLabel {
+    -fx-text-fill: red;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, black, 10, 0, 0, 0);
+}
