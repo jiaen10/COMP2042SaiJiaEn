@@ -19,7 +19,6 @@ public class GameController {
     private GameView gameView;
     private Game game;
     private Stage stage;
-    private String coinSoundPath = "resources/views/res/coinSound.wav"; // Note: This is currently unused, we will fix it later
     private Obstacle obstacle;
 
     // Refactored: Changed from public static to private instance variables
@@ -54,10 +53,15 @@ public class GameController {
                 snek.move('D');
             }
 
+            if (snek.getDead()) {
+                ScoreManager.saveHighScore(game.getScorePoints());
+            }
+
             if (!snek.getDead() && snek.ateCoin(coin)) {
                 powerCoin();
                 game.incScore();
                 if (game.gameWon()) {
+                    ScoreManager.saveHighScore(game.getScorePoints());
                     gameView.drawGrid(coin, snek, obstacle, gameView.gc, false, 0);
                     return;
                 }
@@ -78,7 +82,12 @@ public class GameController {
     }));
 
     public void handle(KeyEvent event) {
-        if (event.getCode().isArrowKey()) animation.play();
+        if (event.getCode().isArrowKey()) {
+            if (animation.getStatus() == Animation.Status.PAUSED) {
+                return; // ignore arrow keys while paused; only P resumes
+            }
+            animation.play();
+        }
 
         if (valKey(event.getCode()) && !keyPressed) {
             lastKey = key;
@@ -99,7 +108,6 @@ public class GameController {
 
         if (event.getCode().equals(KeyCode.TAB)) {
             reset();
-            gameView.scoreLabel.setText("Score: " + game.getScorePoints());
         }
 
         if (event.getCode().equals(KeyCode.PLUS)) {
@@ -113,6 +121,7 @@ public class GameController {
         }
 
         if (event.getCode().equals(KeyCode.ESCAPE)) {
+            ScoreManager.saveHighScore(game.getScorePoints());
             MainMenuController mainMenuController = new MainMenuController();
             mainMenuController.getViewManager().getPrimaryStage().show();
             mainMenuController.getViewManager().getGameStage().close();
@@ -140,14 +149,14 @@ public class GameController {
     }
 
     private void reset() {
+        ScoreManager.saveHighScore(game.getScorePoints());
 
         animation.jumpTo(Duration.ZERO);
         animation.stop();
+        gameView.setPauseVisibility(false);
 
         snek = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         coin = CoinFactory.createCoin(game, snek, obstacle);
-
-        int unusedObstacleCount = new Random().nextInt(game.getWidth() * game.getHeight() / 20) + 3;
 
         animation.setRate(game.getSpeed());
         key = KeyCode.LEFT;
@@ -158,6 +167,7 @@ public class GameController {
         gameView.gameWon();
         gameView.gameOver(snek);
         gameView.updateScoreLabel();
+        gameView.updateHighScoreLabel();
 
         gameView.drawGrid(coin, snek, obstacle, gameView.gc, false, 0);
     }
@@ -177,24 +187,4 @@ public class GameController {
         }
         game.addPoints(coin.getPoints());
     }
-
-    private void newCoin() {
-        if (game.isPowerUp()) {
-            Random rnd = new Random();
-            int ran = rnd.nextInt(12);
-            if (ran == 1) {
-                coin = new GoldCoin(game.getWidth(), game.getHeight(), snek, obstacle);
-            } else if (ran == 2) { // Refactored: Fixed duplicate ran == 1 bug
-                coin = new RainbowCoin(game.getWidth(), game.getHeight(), snek, obstacle);
-            } else if (ran == 3) {
-                coin = new BlueCoin(game.getWidth(), game.getHeight(), snek, obstacle);
-            } else if (ran == 4 && obstacle.getObstacles().size() == 0) {
-                coin = new SilverCoin(game.getWidth(), game.getHeight(), snek, obstacle);
-            } else {
-                coin = new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
-            }
-        } else {
-            coin = new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
-        }
-    }
-}
+}

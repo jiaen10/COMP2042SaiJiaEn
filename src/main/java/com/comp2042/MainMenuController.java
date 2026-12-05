@@ -65,8 +65,7 @@ public class MainMenuController {
         // Top Center for High Score, pushed down and slightly right
         gamePane.setAlignment(gameView.highScoreLabel, Pos.TOP_CENTER);
         StackPane.setMargin(gameView.highScoreLabel, new Insets(30, 0, 0, 10));
-
-    } // <--- THIS WAS THE MISSING BRACE
+    }
 
     public ViewManager getViewManager() {
         return viewManager;
@@ -79,4 +78,4 @@ public class MainMenuController {
     public static int getyValue() {
         return Y_VALUE;
     }
-}
+}
